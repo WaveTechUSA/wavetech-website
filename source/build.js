@@ -12,7 +12,7 @@ const BREAKOUT = `html,body{background:#090916!important}html{overflow-x:clip}
 #site{width:100vw;margin-left:calc(50% - 50vw)}
 .c-section:not(:has(#site)),.hl_page-creator--section:not(:has(#site)),body>section:not(:has(#site)){display:none!important}
 .c-section,.c-row,.c-column,.c-wrapper,.hl_page-creator--section,.hl_page-creator--row,.hl_page-creator--col{overflow:visible!important;max-width:none!important;padding:0!important;margin:0!important}`;
-const VERSION = PREVIEW ? 'rebuild preview 4' : 'v2026.11.25.1';
+const VERSION = PREVIEW ? 'rebuild preview 4' : 'v2026.11.28.1';
 const read = f => fs.readFileSync(f, 'utf8');
 const part = n => read(path.join(PARTS, n));
 
@@ -231,7 +231,15 @@ ${contact()}`;
 const EVENTS = [['Walk in', 'Both walls show the meeting home screen, mics live, cameras on their home shots.'], ['Pick your sources', 'One tap puts the call on the left wall and the laptop on the right.'], ['Frame the room', 'Tap a camera preset and both ceiling cameras move to their saved shots.'], ['Mute the room', 'The ceiling mics go red and the far end sees it.'], ['Carry on', 'Unmute, finish the meeting, tap Shutdown. The room resets itself.']];
 
 const av = () => `
-${bleed('AV integration', ['The whole room,', 'one touch panel'], 'Displays, cameras, microphones and conferencing designed as one system, programmed by the same team that installs it.', 'av-install-hero.jpg', 'av-install-hero.jpg', '50% 30%', ' w-bleed--full')}
+<section class="w-split"><div class="w-wrap w-split-in">
+  <div class="w-split-txt">
+    <p class="w-kicker" data-load-fade>AV integration</p>
+    <h1 class="w-h1" data-load>${L('The whole room,', 'one touch panel')}</h1>
+    <p class="w-lede" data-load-fade>Displays, cameras, microphones and conferencing designed as one system, programmed by the same team that installs it.</p>
+    <div class="w-actions" data-load-fade><a class="w-btn w-btn--solid" href="#contact">Get a site survey</a><a class="w-btn w-btn--line" href="${PAGES.home}">All services</a></div>
+  </div>
+  <figure class="w-frame w-split-ph" data-load-fade><img src="assets/av-install-portrait.jpg" alt="A WaveTech technician lifting a ceiling panel into place during an install"></figure>
+</div></section>
 
 <section class="track-av" id="integration" aria-label="A room system at work"><div class="w-stage"><div class="w-wrap w-room-grid">
   <div class="w-stack">

@@ -126,6 +126,7 @@
   function fitWall() {
     var fig = $('.w-wallfig'); if (!fig) return;
     if (window.innerWidth <= 760) { fig.style.width = ''; return; }
+    if (window.innerHeight < 620) { fig.style.width = ''; return; }
     var stage = fig.closest('.w-stage'), head = $('.w-scene-head', stage), cap = $('.w-wallfig-cap', fig);
     var avail = stage.clientHeight - 96 - head.offsetHeight - (cap ? cap.offsetHeight + 44 : 0) - 70;
     var maxW = fig.parentElement.clientWidth;
@@ -164,7 +165,11 @@
         }
       }
       apply();
-      gsap.to(state, { p: 1, ease: 'none', onUpdate: apply, scrollTrigger: { trigger: track, start: 'top top', end: 'bottom bottom', scrub: reduce ? true : 0.5 } });
+      gsap.to(state, { p: 1, ease: 'none', onUpdate: apply, scrollTrigger: { trigger: track,
+        // pinned (tall track): run across the pin. Not pinned (short or zoomed-in window): run as the scene passes through view.
+        start: function () { return track.offsetHeight > window.innerHeight * 1.5 ? 'top top' : 'top 70%'; },
+        end: function () { return track.offsetHeight > window.innerHeight * 1.5 ? 'bottom bottom' : 'bottom 75%'; },
+        invalidateOnRefresh: true, scrub: reduce ? true : 0.5 } });
     });
   }
 
