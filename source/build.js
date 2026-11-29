@@ -12,7 +12,7 @@ const BREAKOUT = `html,body{background:#090916!important}html{overflow-x:clip}
 #site{width:100vw;margin-left:calc(50% - 50vw)}
 .c-section:not(:has(#site)),.hl_page-creator--section:not(:has(#site)),body>section:not(:has(#site)){display:none!important}
 .c-section,.c-row,.c-column,.c-wrapper,.hl_page-creator--section,.hl_page-creator--row,.hl_page-creator--col{overflow:visible!important;max-width:none!important;padding:0!important;margin:0!important}`;
-const VERSION = PREVIEW ? 'rebuild preview 4' : 'v2026.11.28.1';
+const VERSION = PREVIEW ? 'rebuild preview 4' : 'v2026.11.28.2';
 const read = f => fs.readFileSync(f, 'utf8');
 const part = n => read(path.join(PARTS, n));
 
@@ -41,14 +41,14 @@ const nav = cur => `
   <a class="w-logo" href="${PAGES.home}" aria-label="WaveTech Innovations home"><img src="assets/wavetech-innovations.png" alt="WaveTech Innovations" width="180" height="36"></a>
   <nav class="w-nav-links" aria-label="Services">
     <a href="${PAGES.vw}"${cur === 'vw' ? ' aria-current="page"' : ''}>Video walls</a>
-    <a href="${PAGES.av}"${cur === 'av' ? ' aria-current="page"' : ''}>AV integration</a>
+    <a href="${PAGES.av}"${cur === 'av' ? ' aria-current="page"' : ''}>AV systems</a>
     <a href="${PAGES.svc}"${cur === 'svc' ? ' aria-current="page"' : ''}>Emergency and maintenance</a>
   </nav>
   <a class="w-btn w-btn--solid w-nav-cta" href="#contact">Get a site survey</a>
   <button class="w-burger" type="button" aria-label="Menu" aria-expanded="false"><b>Menu</b><span></span></button>
 </div></header>
 <div class="w-menu" aria-label="Menu">
-  <a href="${PAGES.home}">Home</a><a href="${PAGES.vw}">Video walls</a><a href="${PAGES.av}">AV integration</a><a href="${PAGES.svc}">Emergency and maintenance</a>
+  <a href="${PAGES.home}">Home</a><a href="${PAGES.vw}">Video walls</a><a href="${PAGES.av}">AV systems</a><a href="${PAGES.svc}">Emergency and maintenance</a>
   <a class="w-btn w-btn--solid" href="#contact">Get a site survey</a>
 </div>`;
 
@@ -56,12 +56,12 @@ const formEmbed = PREVIEW
   ? `<div class="w-embed-note"><b>Lead form</b><span>Your live "Get In Touch" form sits here on the real site. This preview host can't embed it.</span></div>`
   : `<iframe src="https://api.leadconnectorhq.com/widget/form/ir9Hi5bSDTWJiR6Zbaoo" id="inline-ir9Hi5bSDTWJiR6Zbaoo" data-layout='{"id":"INLINE"}' data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="Get In Touch" data-height="760" data-layout-iframe-id="inline-ir9Hi5bSDTWJiR6Zbaoo" data-form-id="ir9Hi5bSDTWJiR6Zbaoo" title="Get In Touch"></iframe>`;
 
-const contact = () => `
+const contact = (hl = ['Send us', 'the room'], txt = "A rough size and a photo is enough to start. We'll come back with questions, then a site survey and a fixed scope before anything is ordered. Our teams are spread across the US, and we travel for the right project.") => `
 <section class="w-sec" id="contact"><div class="w-wrap w-contact">
   <div class="w-stack" style="gap:28px">
     <p class="w-kicker">Start here</p>
-    <h2 class="w-h2" data-rise>${L('Send us', 'the room')}</h2>
-    <p class="w-lede">A rough size and a photo is enough to start. We'll come back with questions, then a site survey and a fixed scope before anything is ordered. Our teams are spread across the US, and we travel for the right project.</p>
+    <h2 class="w-h2" data-rise>${L(...hl)}</h2>
+    <p class="w-lede">${txt}</p>
     <dl class="w-contact-list">
       <div><dt>Phone</dt><dd><a href="tel:+12019122931">201-912-2931</a><a href="tel:+19293590219">929-359-0219</a></dd></div>
       <div><dt>Email</dt><dd><a href="mailto:support@wavetech-usa.com">support@wavetech-usa.com</a></dd></div>
@@ -113,7 +113,7 @@ const home = () => `
 <section class="w-hero"><div class="w-wrap">
   <h1 class="w-h1" data-load>${L('Video walls and AV,', 'engineered end to end')}</h1>
   <div class="w-hero-row">
-    <p class="w-lede" data-load-fade>One team designs it, hangs it, programs it and keeps it running. Pick the service you came for.</p>
+    <p class="w-lede" data-load-fade>LED video walls installed and serviced, and the programming, commissioning and installation that make AV rooms work.</p>
     <div class="w-actions" data-load-fade><a class="w-btn w-btn--solid" href="#contact">Get a site survey</a><a class="w-btn w-btn--line" href="${PAGES.svc}">Something's down</a></div>
   </div>
   <div class="w-hero-media" data-load-fade><div class="w-frame w-hero-frame" data-xfade data-hold="5">
@@ -132,7 +132,7 @@ const home = () => `
   <div class="w-sec-head"><div class="w-stack"><p class="w-kicker">What we do</p><h2 class="w-h2" data-rise>${L('Three services,', 'one crew')}</h2></div></div>
   <div class="w-panels">
     <a class="w-panel is-open" href="${PAGES.vw}"><img src="assets/vw-install-3.jpg" alt="A floor-to-ceiling LED wall in an office lobby"><div class="w-panel-txt"><h3 class="w-h3">Video wall installation</h3><p><span>Designed, hung flat and seamless, calibrated and handed over lit.</span></p><span class="w-panel-go">See the work</span></div></a>
-    <a class="w-panel" href="${PAGES.av}"><img src="assets/av-ceiling-panel.jpg" alt="A technician fitting a ceiling panel overhead"><div class="w-panel-txt"><h3 class="w-h3">AV integration</h3><p><span>The whole room on one touch panel: displays, cameras, mics and conferencing.</span></p><span class="w-panel-go">See the work</span></div></a>
+    <a class="w-panel" href="${PAGES.av}"><img src="assets/av-ceiling-panel.jpg" alt="A technician fitting a ceiling panel overhead"><div class="w-panel-txt"><h3 class="w-h3">AV systems</h3><p><span>Control programming, commissioning and installation for conference rooms and venues.</span></p><span class="w-panel-go">See the work</span></div></a>
     <a class="w-panel" href="${PAGES.svc}"><img src="assets/svc-field-4.jpg" alt="A technician tilting an LED module out of a wall"><div class="w-panel-txt"><h3 class="w-h3">Emergency and maintenance</h3><p><span>Walls and rooms kept running, including the ones we didn't install.</span></p><span class="w-panel-go">See the work</span></div></a>
   </div>
 </div></section>
@@ -233,10 +233,10 @@ const EVENTS = [['Walk in', 'Both walls show the meeting home screen, mics live,
 const av = () => `
 <section class="w-split"><div class="w-wrap w-split-in">
   <div class="w-split-txt">
-    <p class="w-kicker" data-load-fade>AV integration</p>
-    <h1 class="w-h1" data-load>${L('The whole room,', 'one touch panel')}</h1>
-    <p class="w-lede" data-load-fade>Displays, cameras, microphones and conferencing designed as one system, programmed by the same team that installs it.</p>
-    <div class="w-actions" data-load-fade><a class="w-btn w-btn--solid" href="#contact">Get a site survey</a><a class="w-btn w-btn--line" href="${PAGES.home}">All services</a></div>
+    <p class="w-kicker" data-load-fade>AV systems</p>
+    <h1 class="w-h1" data-load>${L('Rooms that work', 'the first time')}</h1>
+    <p class="w-lede" data-load-fade>Control programming, commissioning and installation for conference rooms, boardrooms and venues, with design assistance when a project needs it.</p>
+    <div class="w-actions" data-load-fade><a class="w-btn w-btn--solid" href="#contact">Talk to us about a project</a><a class="w-btn w-btn--line" href="${PAGES.home}">All services</a></div>
   </div>
   <figure class="w-frame w-split-ph" data-load-fade><img src="assets/av-install-portrait.jpg" alt="A WaveTech technician lifting a ceiling panel into place during an install"></figure>
 </div></section>
@@ -244,7 +244,7 @@ const av = () => `
 <section class="track-av" id="integration" aria-label="A room system at work"><div class="w-stage"><div class="w-wrap w-room-grid">
   <div class="w-stack">
     <p class="w-kicker">The room</p>
-    <h2 class="w-h2" style="font-size:clamp(28px, 3.1vw, 48px)">The wall is one output. <span class="w-gradtxt">We build the whole room</span></h2>
+    <h2 class="w-h2" style="font-size:clamp(28px, 3.1vw, 48px)">Every source, camera and mic <span class="w-gradtxt">on one panel</span></h2>
     <ol class="w-list">${EVENTS.map(([t, b], i) => `<li class="ev${i + 1}"><span class="num">0${i + 1}</span><span><b>${t}</b><span class="t">${b}</span></span></li>`).join('')}</ol>
   </div>
   <figure class="w-scene-fig" aria-label="A conference room: two video walls, two ceiling cameras, ceiling speakers and microphone arrays, a table with a touch panel and a laptop. As the page scrolls, the walls change source, the cameras move and the microphones mute and unmute.">
@@ -258,17 +258,17 @@ const av = () => `
   <blockquote class="w-quote-txt" data-rise>${L('“Beyond integration.', 'Into innovation.”')}</blockquote>
   <p class="w-quote-by">WaveTech Innovations</p>
 </div></section>
-${gallery('On site', ['The same crew,', 'start to finish'], 'No subcontracted install. The people who drew the room are the ones on the ladder, in the rack and behind the camera presets.', [
+${gallery('On site', ['Built, terminated', 'and tested by hand'], 'Rack builds, terminations, camera and mic installs, ceiling work. Every connection is checked before the room is handed over.', [
   ['av-ptz-closeup.jpg', 'A ceiling-mounted PTZ camera, installed and aimed', 'Ceiling PTZ, commissioned'], ['av-bench-test.jpg', 'Cameras and processing laid out for bench testing', 'Bench test before install'],
   ['av-camera-mount.jpg', 'A camera mount being fixed to the wall', 'Mounting on backing'], ['av-terminating.jpg', 'A technician terminating a cable', 'Terminated by hand'],
   ['av-rack-build.jpg', 'Cabling being dressed inside the rack', 'Rack build'], ['av-ceiling-panel.jpg', 'A technician fitting a ceiling panel overhead', 'Ceiling work'],
   ['av-above-ceiling.jpg', 'A technician on a ladder working above the ceiling grid', 'Above the ceiling'], ['av-cable-behind-display.jpg', 'A hand guiding a cable behind a display', 'Cables hidden'],
-  ['av-ladders.jpg', 'Ladders set up in the room', 'Our own crew on site']])}
-${steps('What happens next', ['From a walkthrough', 'to a working room'], [
-  ['Walkthrough', 'We look at how the room is used, sightlines for cameras, mic coverage and where control needs to live.'],
-  ['Design and install', 'Drawings, a fixed price, then the rack, displays, cameras, mics and panels, coordinated with your contractor.'],
-  ['Program and train', 'DSP tuning, camera presets and the touch-panel interface, then a hand-off session with your team.']])}
-${contact()}`;
+  ['av-ladders.jpg', 'Ladders set up in the room', 'Crew on site']])}
+${steps('How a project runs', ['From scope', 'to sign-off'], [
+  ['Scope', 'We review the room, the drawings and the schedule, and help with design where it\u2019s needed.'],
+  ['Build and program', 'Rack fabrication, installation, control programming, DSP tuning and camera presets.'],
+  ['Commission and hand over', 'Every source and control is tested and documented before sign-off.']])}
+${contact(['Send us', 'the scope'], 'Drawings, a schedule and where the job is are enough to start. Our teams are spread across the US, and we travel for the right project.')}`;
 
 const RESCUE = [['Flag', 'The wall tells us which cabinets are unhappy before anyone in the room notices.'], ['Diagnose', 'Each fault is traced to its cause before a part is replaced.'], ['Replace', 'Matched spares from your kit, fitted from the front of the wall.'], ['Recalibrate', 'New parts are matched to their neighbours until the wall is seamless again.'], ['Log', 'Every swap is recorded and the spares kit is refilled for next time.']];
 
@@ -342,7 +342,7 @@ const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link 
 const DEFS = [
   ['index.html', 'home', 'WaveTech Website Rebuild', home],
   ['video-walls.html', 'vw', 'WaveTech Video Walls', vw],
-  ['av-integration.html', 'av', 'WaveTech AV Integration', av],
+  ['av-integration.html', 'av', 'WaveTech AV Systems', av],
   ['emergency-maintenance.html', 'svc', 'WaveTech Emergency and Maintenance', svc],
 ];
 fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
