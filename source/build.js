@@ -12,7 +12,7 @@ const BREAKOUT = `html,body{background:#090916!important}html{overflow-x:clip}
 #site{width:100vw;margin-left:calc(50% - 50vw)}
 .c-section:not(:has(#site)),.hl_page-creator--section:not(:has(#site)),body>section:not(:has(#site)){display:none!important}
 .c-section,.c-row,.c-column,.c-wrapper,.hl_page-creator--section,.hl_page-creator--row,.hl_page-creator--col{overflow:visible!important;max-width:none!important;padding:0!important;margin:0!important}`;
-const VERSION = PREVIEW ? 'rebuild preview 4' : 'v2026.11.28.2';
+const VERSION = PREVIEW ? 'rebuild preview 4' : 'v2026.11.28.3';
 const read = f => fs.readFileSync(f, 'utf8');
 const part = n => read(path.join(PARTS, n));
 
@@ -91,14 +91,14 @@ const gallery = (kicker, lines, body, items) => `
   </div>
 </section>`;
 
-const bleed = (kicker, lines, lede, wide, portrait, pos, mod = '') => `
+const bleed = (kicker, lines, lede, wide, portrait, pos, mod = '', cta = 'Get a site survey') => `
 <section class="w-bleed${mod}">
   <div class="w-bleed-ph" role="img" style="--ph:url(assets/${wide});--ph-m:url(assets/${portrait});--pos:${pos}"></div><div class="w-bleed-shade"></div>
   <div class="w-wrap w-bleed-text">
     <p class="w-kicker" data-load-fade>${kicker}</p>
     <h1 class="w-h1" data-load>${L(...lines)}</h1>
     <p class="w-lede" data-load-fade>${lede}</p>
-    <div class="w-actions" data-load-fade><a class="w-btn w-btn--solid" href="#contact">Get a site survey</a><a class="w-btn w-btn--line" href="${PAGES.home}">All services</a></div>
+    <div class="w-actions" data-load-fade><a class="w-btn w-btn--solid" href="#contact">${cta}</a><a class="w-btn w-btn--line" href="${PAGES.home}">All services</a></div>
   </div>
 </section>`;
 
@@ -231,15 +231,7 @@ ${contact()}`;
 const EVENTS = [['Walk in', 'Both walls show the meeting home screen, mics live, cameras on their home shots.'], ['Pick your sources', 'One tap puts the call on the left wall and the laptop on the right.'], ['Frame the room', 'Tap a camera preset and both ceiling cameras move to their saved shots.'], ['Mute the room', 'The ceiling mics go red and the far end sees it.'], ['Carry on', 'Unmute, finish the meeting, tap Shutdown. The room resets itself.']];
 
 const av = () => `
-<section class="w-split"><div class="w-wrap w-split-in">
-  <div class="w-split-txt">
-    <p class="w-kicker" data-load-fade>AV systems</p>
-    <h1 class="w-h1" data-load>${L('Rooms that work', 'the first time')}</h1>
-    <p class="w-lede" data-load-fade>Control programming, commissioning and installation for conference rooms, boardrooms and venues, with design assistance when a project needs it.</p>
-    <div class="w-actions" data-load-fade><a class="w-btn w-btn--solid" href="#contact">Talk to us about a project</a><a class="w-btn w-btn--line" href="${PAGES.home}">All services</a></div>
-  </div>
-  <figure class="w-frame w-split-ph" data-load-fade><img src="assets/av-install-portrait.jpg" alt="A WaveTech technician lifting a ceiling panel into place during an install"></figure>
-</div></section>
+${bleed('AV systems', ['Rooms that work', 'the first time'], 'Control programming, commissioning and installation for conference rooms, boardrooms and venues, with design assistance when a project needs it.', 'av-install-portrait.jpg', 'av-install-portrait.jpg', '50% 30%', ' w-bleed--tall', 'Talk to us about a project')}
 
 <section class="track-av" id="integration" aria-label="A room system at work"><div class="w-stage"><div class="w-wrap w-room-grid">
   <div class="w-stack">

@@ -363,6 +363,14 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-
   .w-room3d{max-height:none}
 }
 
+/* page hero with a portrait photo: the photo keeps its own 4:5 shape at full hero height on the right, fading left */
+@media (min-width:761px){
+  .w-bleed--tall .w-bleed-ph{width:calc(min(94vh, 940px) * .86);max-width:58%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.65) 22%,#000 46%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.65) 22%,#000 46%)}
+  .w-bleed--tall .w-bleed-shade{background:linear-gradient(180deg,rgba(9,9,22,.55) 0%,rgba(9,9,22,0) 22%,rgba(9,9,22,0) 66%,var(--bg) 100%)}
+  .w-bleed--tall .w-bleed-text .w-h1{max-width:8.6em}
+  .w-bleed--tall .w-bleed-text .w-lede{max-width:min(34em, 46vw)}
+}
+
 /* scenes */
 
 .leds{background-color:#0A0F18;background-image:radial-gradient(circle,#3A5078 0 1.1px,transparent 1.4px);background-size:5px 5px}
@@ -540,15 +548,16 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-
   <a href="index.html">Home</a><a href="video-walls.html">Video walls</a><a href="av-integration.html">AV systems</a><a href="emergency-maintenance.html">Emergency and maintenance</a>
   <a class="w-btn w-btn--solid" href="#contact">Get a site survey</a>
 </div><main>
-<section class="w-split"><div class="w-wrap w-split-in">
-  <div class="w-split-txt">
+
+<section class="w-bleed w-bleed--tall">
+  <div class="w-bleed-ph" role="img" style="--ph:url(assets/av-install-portrait.jpg);--ph-m:url(assets/av-install-portrait.jpg);--pos:50% 30%"></div><div class="w-bleed-shade"></div>
+  <div class="w-wrap w-bleed-text">
     <p class="w-kicker" data-load-fade>AV systems</p>
     <h1 class="w-h1" data-load><span class="w-line"><span>Rooms that work</span></span><span class="w-line w-grad"><span>the first time</span></span></h1>
     <p class="w-lede" data-load-fade>Control programming, commissioning and installation for conference rooms, boardrooms and venues, with design assistance when a project needs it.</p>
     <div class="w-actions" data-load-fade><a class="w-btn w-btn--solid" href="#contact">Talk to us about a project</a><a class="w-btn w-btn--line" href="index.html">All services</a></div>
   </div>
-  <figure class="w-frame w-split-ph" data-load-fade><img src="assets/av-install-portrait.jpg" alt="A WaveTech technician lifting a ceiling panel into place during an install"></figure>
-</div></section>
+</section>
 
 <section class="track-av" id="integration" aria-label="A room system at work"><div class="w-stage"><div class="w-wrap w-room-grid">
   <div class="w-stack">
@@ -599,7 +608,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-
 <footer class="w-foot"><div class="w-wrap w-foot-row">
   <span class="w-foot-brand"><img src="assets/wt-mark.png" alt="WaveTech"><span>© 2026 WaveTech Innovations</span></span>
   <span class="w-foot-tag">“Beyond integration. Into innovation.”</span>
-  <span class="w-foot-links"><span>Teams across the US. We travel.</span><span class="w-meta">v2026.11.28.2</span></span>
+  <span class="w-foot-links"><span>Teams across the US. We travel.</span><span class="w-meta">v2026.11.28.3</span></span>
 </div></footer></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>

@@ -351,3 +351,11 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-
   #site .w-wallfig{width:min(100%, 150vh)}
   .w-room3d{max-height:none}
 }
+
+/* page hero with a portrait photo: the photo keeps its own 4:5 shape at full hero height on the right, fading left */
+@media (min-width:761px){
+  .w-bleed--tall .w-bleed-ph{width:calc(min(94vh, 940px) * .86);max-width:58%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.65) 22%,#000 46%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.65) 22%,#000 46%)}
+  .w-bleed--tall .w-bleed-shade{background:linear-gradient(180deg,rgba(9,9,22,.55) 0%,rgba(9,9,22,0) 22%,rgba(9,9,22,0) 66%,var(--bg) 100%)}
+  .w-bleed--tall .w-bleed-text .w-h1{max-width:8.6em}
+  .w-bleed--tall .w-bleed-text .w-lede{max-width:min(34em, 46vw)}
+}
